@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DeepLock</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="logo">DEEPLOCK</h1>
+      <nav>
+        <button class="nav-btn active" data-tab="focus">Focus</button>
+        <button class="nav-btn" data-tab="tasks">Tasks</button>
+        <button class="nav-btn" data-tab="stats">Stats</button>
+        <button class="nav-btn" data-tab="settings">Settings</button>
+      </nav>
+    </header>
+
+    <main id="tab-content">
+      <!-- Focus Tab -->
+      <section id="focus" class="tab-pane active">
+        <div id="idle-view">
+          <div class="timer-display">45:00</div>
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="TIMER">Timer</button>
+            <button class="mode-btn" data-mode="TASK">Task</button>
+          </div>
+          <div class="duration-presets">
+            <button class="preset-btn" data-mins="25">25m</button>
+            <button class="preset-btn active" data-mins="45">45m</button>
+            <button class="preset-btn" data-mins="90">90m</button>
+          </div>
+          <button id="start-btn" class="primary-btn">LOCK IN</button>
+        </div>
+
+        <div id="active-view" class="hidden">
+          <div class="timer-display" id="active-timer">44:59</div>
+          <p class="status-text">Deep Session Active</p>
+          <div id="task-progress" class="hidden">
+            <p><span id="tasks-done">0</span>/<span id="tasks-total">0</span> Tasks Completed</p>
+          </div>
+          <button id="cancel-btn" class="secondary-btn">BREAK FOCUS</button>
+        </div>
+
+        <div id="reward-view" class="hidden">
+          <div class="timer-display" id="reward-timer">15:00</div>
+          <p class="status-text">Reward Window Open</p>
+          <p class="sub-text">Distractions are temporarily unlocked.</p>
+        </div>
+      </section>
+
+      <!-- Tasks Tab -->
+      <section id="tasks" class="tab-pane">
+        <div class="task-input-group">
+          <input type="text" id="task-title" placeholder="What are you working on?">
+          <button id="add-task-btn">+</button>
+        </div>
+        <ul id="task-list"></ul>
+      </section>
+
+      <!-- Stats Tab -->
+      <section id="stats" class="tab-pane">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value" id="streak-val">🔥 0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Hours</span>
+            <span class="stat-value" id="total-hours">0.0</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="streakChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="cumulativeChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section id="settings" class="tab-pane">
+        <div class="setting-item">
+          <label>Strict Mode</label>
+          <input type="checkbox" id="strict-mode-toggle">
+        </div>
+        <div class="setting-item">
+          <label>Reward Window (min)</label>
+          <input type="number" id="reward-window-input" value="20">
+        </div>
+        <div class="blocked-sites-manager">
+          <h3>Blocked Sites</h3>
+          <div class="site-input-group">
+            <input type="text" id="new-site" placeholder="example.com">
+            <button id="add-site-btn">Add</button>
+          </div>
+          <ul id="blocked-sites-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Friction Overlay -->
+    <div id="friction-overlay" class="hidden">
+      <div class="friction-content">
+        <h2>This is your distraction talking.</h2>
+        <p>Are you sure you want to give up?</p>
+        <div id="friction-timer">15</div>
+        <button id="confirm-cancel-btn" disabled>HOLD TO CONFIRM (10s)</button>
+        <button id="back-to-focus-btn">STAY LOCKED IN</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>

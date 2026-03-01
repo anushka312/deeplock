@@ -1,0 +1,7 @@
+{
+  "name": "DeepLock - Behavioral Focus Extension",
+  "description": "A Chrome extension that uses behavioral psychology to reshape focus habits by blocking distractions and rewarding deep work.",
+  "requestFramePermissions": [
+    "notifications"
+  ]
+}

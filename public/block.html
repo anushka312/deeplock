@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DeepLock - Stay Focused</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-bg: #142030;
+      --color-surface: #1E3442;
+      --color-accent: #FF5C8D;
+      --color-text-primary: #E9D8C8;
+      --color-text-secondary: #85A3B2;
+      --color-block-glow: #FF5C8D;
+    }
+    body {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background-gradient, var(--color-bg));
+      background-attachment: fixed;
+      margin: 0;
+      overflow: hidden;
+      color: var(--color-text-primary);
+      font-family: 'Quantico', sans-serif;
+    }
+    .glow-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--color-block-glow) 0%, var(--color-surface) 50%, var(--color-bg) 100%);
+      filter: blur(80px);
+      opacity: 0.15;
+      z-index: -1;
+    }
+    .block-container {
+      text-align: center;
+      max-width: 600px;
+      padding: 60px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .timer-large {
+      font-size: 120px;
+      margin: 20px 0;
+      color: var(--color-accent);
+      font-family: 'Michroma', sans-serif;
+      text-shadow: 0 0 30px var(--color-accent);
+    }
+    .quote {
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 30px;
+      opacity: 0.8;
+      font-family: 'Quantico', sans-serif;
+      letter-spacing: 1px;
+    }
+    .task-summary {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .logo {
+      font-size: 14px;
+      letter-spacing: 8px;
+      opacity: 0.5;
+      margin-bottom: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  <div class="block-container">
+    <div class="logo">DEEPLOCK PROTOCOL</div>
+    <p class="quote" id="motivational-quote">"You chose to focus. Stay locked in."</p>
+    <div class="timer-large" id="block-timer">00:00</div>
+    <div id="task-info" class="task-summary hidden">
+      <p style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; margin-bottom: 10px;">Objectives Remaining</p>
+      <span id="tasks-left" style="font-family: 'Michroma', sans-serif; font-size: 24px;">0</span>
+    </div>
+    <p style="margin-top: 40px; font-size: 10px; text-transform: uppercase; letter-spacing: 4px; opacity: 0.3;">Access Restricted // Focus Mode Active</p>
+  </div>
+  <script src="block.js"></script>
+</body>
+</html>

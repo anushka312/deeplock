@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Quantico:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-michroma: "Michroma", sans-serif;
+  --font-quantico: "Quantico", sans-serif;
+  
+  --color-accent: var(--color-accent);
+  --color-bg: var(--color-bg);
+  --color-text: var(--color-text-primary);
+  --color-surface: var(--color-surface);
+}
+
+@layer base {
+  html, body {
+    width: 450px;
+    height: 600px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply text-[var(--color-text-primary)] font-quantico antialiased;
+    background: var(--background-gradient);
+    background-attachment: fixed;
+  }
+}
+
+.font-numeric {
+  font-family: var(--font-michroma);
+}
+
+.gradient-text {
+  background: var(--color-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.glass-card {
+  @apply bg-[var(--color-surface)]/30 border border-white/10 backdrop-blur-xl rounded-3xl;
+}
+
+.btn-primary {
+  @apply bg-[var(--color-accent)] text-[var(--color-btn-text)] font-bold py-4 px-8 rounded-2xl transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-[var(--color-accent)]/20 font-quantico text-sm uppercase tracking-widest;
+}
+
+.btn-secondary {
+  @apply border border-[var(--color-text-secondary)]/20 text-[var(--color-text-secondary)] py-3 px-6 rounded-2xl transition-all hover:bg-white/5 active:scale-[0.98] text-xs uppercase tracking-widest font-quantico;
+}
