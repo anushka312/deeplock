@@ -83,7 +83,7 @@ const THEMES = {
 document.addEventListener('DOMContentLoaded', () => {
   // Set random quote
   document.getElementById('motivational-quote').textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
-  
+
   // Apply theme
   const themeName = localStorage.getItem('deeplock_theme') ? JSON.parse(localStorage.getItem('deeplock_theme')) : 'midnightFocus';
   const activeTheme = THEMES[themeName] || THEMES.midnightFocus;
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
   root.style.setProperty('--color-text-primary', activeTheme.textPrimary);
   root.style.setProperty('--color-text-secondary', activeTheme.textSecondary);
   root.style.setProperty('--color-block-glow', activeTheme.blockGlow);
-  
+
   // Apply background gradient
   root.style.setProperty('--background-gradient', activeTheme.gradients.background);
   document.body.style.background = activeTheme.gradients.background;
@@ -109,7 +109,7 @@ function updateTimer() {
     const { state, session, cooldownEndTime, settings } = data;
     const timerEl = document.getElementById('block-timer');
     const taskInfo = document.getElementById('task-info');
-    
+
     // Get active theme again to ensure we have gradients
     const themeName = localStorage.getItem('deeplock_theme') ? JSON.parse(localStorage.getItem('deeplock_theme')) : 'midnightFocus';
     const activeTheme = THEMES[themeName] || THEMES.midnightFocus;
@@ -118,15 +118,18 @@ function updateTimer() {
       const isStrict = settings?.strictMode;
       document.body.style.background = isStrict ? activeTheme.gradients.strict : activeTheme.gradients.background;
       document.body.style.backgroundAttachment = 'fixed';
-      
+
       if (session) {
         const remaining = Math.max(0, Math.floor((session.endTime - Date.now()) / 1000));
         timerEl.textContent = formatTime(remaining);
-        
-        if (session.mode === 'TASK') {
+
+        if (session.mode === 'TASK' && Array.isArray(session.tasks)) {
           taskInfo.classList.remove('hidden');
+
           const completedCount = session.tasks.filter(t => t.completed).length;
-          document.getElementById('tasks-left').textContent = session.tasks.length - completedCount;
+          document.getElementById('tasks-left').textContent =
+            session.tasks.length - completedCount;
+
         } else {
           taskInfo.classList.add('hidden');
         }

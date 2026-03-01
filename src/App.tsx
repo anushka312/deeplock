@@ -727,7 +727,7 @@ export default function App() {
                 </div>
               ) : state === AppState.TRANSITIONING ? (
                 <div className="flex flex-col items-center w-full justify-center flex-grow">
-                  <div className="text-7xl font-numeric font-bold mb-2 tracking-tighter text-[var(--color-accent)] text-center">BREATHE</div>
+                  <div className="text-5xl font-numeric font-bold mb-2 tracking-tighter text-[var(--color-accent)] text-center">BREATHE</div>
                   <p className="text-[var(--color-accent)] mb-8 uppercase tracking-[0.4em] font-quantico font-bold text-[8px]">Transitioning...</p>
                 </div>
               ) : (
